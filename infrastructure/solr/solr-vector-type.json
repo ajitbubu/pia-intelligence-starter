@@ -1,0 +1,8 @@
+{
+  "add-field-type": {
+    "name": "pia_vector",
+    "class": "solr.DenseVectorField",
+    "vectorDimension": 1024,
+    "similarityFunction": "cosine"
+  }
+}

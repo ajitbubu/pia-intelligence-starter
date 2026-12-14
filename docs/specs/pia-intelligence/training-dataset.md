@@ -1,0 +1,13 @@
+# Golden data and training
+## Collection protocol
+Only synthetic/open-licensed or explicitly approved local customer datasets. No raw customer records in shared training, cross-tenant mixing or external annotation. Labelers get least privilege; remove identifiers not necessary to annotation; audit consent/authorization and access. Record dataset manifest, retention, licenses, lineage and version. Ensure deletion request propagates to datasets and retraining review; cannot promise deletion from weights.
+
+## Annotation
+Each record: tenant-local pseudonym, lineage group, source span and offset, document date/scope, template/question/control version, question type/option IDs, facet, hypothesis, evidence relevance, NLI label, exact answer span or null, correct typed output/status, missing facets, conflicts, process edges, reviewer IDs/approval. Separate SME ground truth from BU accept/reject. Two independent reviewers on high-risk and conflicting samples plus adjudicator; track agreement and version. Include explicit negatives, neutral/no-answer, ambiguous scope, stale documents, adversarial injection, malicious file metadata, OCR errors, multilingual variants, split/merge and branch dependencies. Synthetic content marked synthetic.
+See schemas/training-record.schema.json and fixtures/golden.jsonl.
+
+## Proposed sampling targets
+Pilot 20–50 approved PIAs or synthetic analogues, 500–1,000 adjudicated questions, at least 100 unknown/conflict examples, 100 changed-template pairs, 200 process edges. Expand to 5k–10k questions if learning curves/slice coverage justify it. These are effort estimates, not prerequisites or claims.
+Split by tenant (where authorized), document family and assessment lineage, not random chunks. Suggested 60/15/15/10 train/tune/calibrate/final-test with groups; temporal cutoff for history; no near duplicate in other splits. If sample too small, grouped CV inside train, independent final test; report confidence intervals and unavailable calibration.
+## Metrics and promotion
+Evaluate retrieval Recall@k, NLI class recall, span EM/F1, option macro F1, mapping accuracy, edge F1, supported factual precision, citation offset validity, unknown/conflict recall, Brier/ECE and risk-coverage. Include per-question type, BU, language, document format, time, sensitivity and adversarial slice. Freeze test before threshold tuning. Report denominator and Wilson interval or bootstrap by assessment. Promote only if baseline surpassed or justified, safety tests pass and SME/security sign off. Capture corrections in review feedback queue, validate offline, never online train by default.

@@ -1,0 +1,3 @@
+Employee records are retained for 5 years after termination.
+Primary employee record system: PAYROLL.
+Processing vendor: Internal HR.

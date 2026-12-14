@@ -1,0 +1,8 @@
+Employee records are encrypted at rest.
+Employee data category: IDENTITY.
+Employee data category: FINANCIAL.
+Primary employee record system: HRMS.
+Employee records are retained for 7 years after termination.
+Employee records are disposed of by secure deletion.
+Processing purpose: Employment administration.
+Processing vendor: Payroll provider.
