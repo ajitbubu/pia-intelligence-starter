@@ -32,6 +32,9 @@ Demo fixtures exercise encryption, categories, storage change, retention conflic
 ## Layout
 app/api/http.py, app/domain.py, app/security/auth.py, app/repositories/memory.py, app/orchestration/service.py form the API and workflow. app/intelligence contains curated template, TF-IDF retrieval, strict fact extraction, deterministic answer inference and process comparison. local_models.py defines optional local-only encoder NLI, span QA, embeddings; not loaded or tested. solr_queries.py builds scoped candidate query parameters; no live search client. app/integrations/ports.py declares integration ports. training/train_confidence.py illustrates logistic/XGBoost calibration using separate lineage splits. infrastructure/solr contains sample schema commands. docs/specs/pia-intelligence contains the earlier design requirements, not claims of implemented capabilities. 
 
+## Delivery roadmap
+Track phase progress, task ownership, dependencies and release gates in [TODO.md](TODO.md).
+
 ## Next development steps and production blockers
 1. Approve existing PIA/SSO tenant+BU+resource contracts, retention, KMS, audit and operational requirements. Replace temporary tokens and memory repository with verified OIDC principal, canonical DB/RLS, grants, versioned evidence and durable jobs. Never expose demo mode to customers.
 2. Integrate quarantined document parsing/OCR, authorized historical/RoPA/CDD snapshots, versioned template registry, and real Solr search with prefilter + canonical reauthorization. Actual source scope and dates required.
