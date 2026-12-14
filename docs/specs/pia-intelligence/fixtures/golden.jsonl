@@ -1,0 +1,3 @@
+{"id": "s0", "lineage": "synthetic-0", "split": "test", "synthetic": true, "question_id": "enc", "kind": "BOOLEAN", "evidence": [{"text": "Records encrypted at rest", "label": "entailment"}], "expected": {"status": "SUPPORTED", "answer": true}}
+{"id": "s1", "lineage": "synthetic-1", "split": "test", "synthetic": true, "question_id": "enc", "kind": "BOOLEAN", "evidence": [{"text": "Records not encrypted at rest", "label": "contradiction"}], "expected": {"status": "SUPPORTED", "answer": false}}
+{"id": "s2", "lineage": "synthetic-2", "split": "test", "synthetic": true, "question_id": "enc", "kind": "BOOLEAN", "evidence": [{"text": "Records reviewed annually", "label": "neutral"}], "expected": {"status": "INSUFFICIENT", "answer": null}}

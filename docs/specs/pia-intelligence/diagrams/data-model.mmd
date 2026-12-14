@@ -1,0 +1,15 @@
+erDiagram
+ TENANT ||--o{ ASSESSMENT : owns
+ TEMPLATE_VERSION ||--o{ QUESTION : defines
+ ASSESSMENT ||--o{ EVIDENCE : attaches
+ EVIDENCE ||--o{ CHUNK : contains
+ EVIDENCE ||--o{ GRANT : authorizes
+ ASSESSMENT ||--o{ JOB : analyzes
+ JOB ||--o{ SUGGESTION : produces
+ QUESTION ||--o{ SUGGESTION : references
+ SUGGESTION ||--o{ CITATION : cites
+ CHUNK ||--o{ CITATION : supports
+ SUGGESTION ||--o{ REVIEW : records
+ ASSESSMENT ||--o{ FACT : snapshots
+ FACT ||--o{ FACT_PROVENANCE : supported_by
+ CHUNK ||--o{ FACT_PROVENANCE : provides

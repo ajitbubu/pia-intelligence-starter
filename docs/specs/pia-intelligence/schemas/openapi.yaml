@@ -1,0 +1,698 @@
+openapi: 3.1.0
+info:
+  title: Data Safeguard PIA Intelligence Core API (proposed)
+  version: 0.1.0
+security:
+- bearerAuth: []
+paths:
+  /v1/assessments/{assessment_id}/analysis:
+    post:
+      parameters:
+      - name: assessment_id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: &id002
+          type: string
+          maxLength: 100
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema: &id003
+                type: object
+                additionalProperties: false
+                properties:
+                  job_id: *id001
+                required:
+                - job_id
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                template_revision: *id002
+                assessment_revision: &id004
+                  type: integer
+                  minimum: 1
+                evidence_ids:
+                  type: array
+                  maxItems: 100
+                  items: *id001
+                  uniqueItems: true
+              required:
+              - template_revision
+              - assessment_revision
+              - evidence_ids
+  /v1/jobs/{job_id}:
+    get:
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  status:
+                    enum:
+                    - QUEUED
+                    - RUNNING
+                    - PARTIAL
+                    - SUCCEEDED
+                    - FAILED
+                    - CANCELLED
+                  progress:
+                    type: integer
+                    minimum: 0
+                    maximum: 100
+                required:
+                - status
+                - progress
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/jobs/{job_id}/cancel:
+    post:
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id002
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema: *id003
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/assessments/{assessment_id}/suggestions:
+    get:
+      parameters:
+      - name: assessment_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Suggestion'
+                  cursor:
+                    type:
+                    - string
+                    - 'null'
+                required:
+                - items
+                - cursor
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/suggestions/{suggestion_id}/reviews:
+    post:
+      parameters:
+      - name: suggestion_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id002
+      - name: If-Match
+        in: header
+        required: true
+        schema: *id002
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  id: *id001
+                required:
+                - id
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                action:
+                  enum:
+                  - ACCEPT
+                  - EDIT
+                  - REJECT
+                expected_revision: *id004
+                edited_answer:
+                  $ref: '#/components/schemas/Answer'
+                reason:
+                  type: string
+                  maxLength: 1000
+              required:
+              - action
+              - expected_revision
+  /v1/evidence/{evidence_id}:
+    delete:
+      parameters:
+      - name: evidence_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id002
+      - name: If-Match
+        in: header
+        required: true
+        schema: *id002
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema: *id003
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/evidence/{evidence_id}/spans/{chunk_id}:
+    get:
+      parameters:
+      - name: evidence_id
+        in: path
+        required: true
+        schema: *id001
+      - name: chunk_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  text:
+                    type: string
+                    maxLength: 4000
+                  locator:
+                    type: string
+                    maxLength: 500
+                required:
+                - text
+                - locator
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/assessments/{assessment_id}/evidence:
+    post:
+      parameters:
+      - name: assessment_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id002
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  evidence_id: *id001
+                  job_id: *id001
+                required:
+                - evidence_id
+                - job_id
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                file:
+                  type: string
+                  format: binary
+                source_version: *id002
+              required:
+              - file
+              - source_version
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code: *id002
+        message: *id002
+        trace_id: *id001
+      required:
+      - code
+      - message
+      - trace_id
+    Answer:
+      type: object
+      additionalProperties: false
+      properties:
+        kind:
+          enum:
+          - BOOLEAN
+          - SINGLE_CHOICE
+          - MULTI_CHOICE
+          - FREE_TEXT
+        value: {}
+      required:
+      - kind
+      - value
+    Suggestion:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        question_id: *id002
+        status:
+          enum:
+          - SUPPORTED
+          - PARTIAL
+          - CONFLICT
+          - INSUFFICIENT
+          - NOT_APPLICABLE
+          - ERROR
+        answer:
+          oneOf:
+          - $ref: '#/components/schemas/Answer'
+          - type: 'null'
+        confidence:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 1
+        citations:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              chunk_id: *id001
+              start:
+                type: integer
+                minimum: 0
+              end:
+                type: integer
+                minimum: 1
+              facet: *id002
+            required:
+            - chunk_id
+            - start
+            - end
+            - facet
+        missing:
+          type: array
+          items: *id002
+        conflicts:
+          type: array
+          items: *id002
+        revision: *id004
+        requires_review:
+          const: true
+      required:
+      - id
+      - question_id
+      - status
+      - answer
+      - confidence
+      - citations
+      - revision
+      - requires_review

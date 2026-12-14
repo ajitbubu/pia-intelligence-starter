@@ -1,0 +1,74 @@
+{
+  "add-field": [
+    {
+      "name": "tenant_id",
+      "type": "string",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "evidence_id",
+      "type": "string",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "assessment_id",
+      "type": "string",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "source_version",
+      "type": "string",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "acl_epoch",
+      "type": "plong",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "content",
+      "type": "text_general",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "content_hash",
+      "type": "string",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "locator",
+      "type": "string",
+      "indexed": true,
+      "stored": true,
+      "multiValued": false
+    },
+    {
+      "name": "embedding",
+      "type": "pia_vector",
+      "indexed": true,
+      "stored": false,
+      "multiValued": false
+    }
+  ]
+}

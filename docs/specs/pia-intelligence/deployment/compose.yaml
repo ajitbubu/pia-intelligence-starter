@@ -1,0 +1,13 @@
+# Strict ML demo, no networking or LLM. No production infrastructure claims.
+services:
+  ml-demo:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m"]
+    mem_limit: 256m
+    pids_limit: 32

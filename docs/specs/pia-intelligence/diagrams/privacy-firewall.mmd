@@ -1,0 +1,14 @@
+flowchart LR
+ subgraph R["Restricted evidence zone"]
+ E["Raw evidence"] --> M["Local ML extraction"]
+ M --> A["Typed approved facts"]
+ A --> P["Purpose + field allowlist"]
+ V[("Token vault / restricted")] 
+ end
+ P --> D{"Policy and DLP pass?"}
+ D -->|No| H["Manual review"]
+ D -->|Yes| L["Isolated private LLM"]
+ L --> O{"Output schema, grounding, DLP pass?"}
+ O -->|No| H
+ O -->|Yes| B["Local deterministic rendering"]
+ V -. "No model access" .- L

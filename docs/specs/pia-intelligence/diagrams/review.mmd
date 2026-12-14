@@ -1,0 +1,24 @@
+sequenceDiagram
+ actor BU
+ participant P as PIA
+ participant A as AI API
+ participant W as Worker
+ participant S as Solr
+ participant DB as Canonical DB
+ BU->>P: Upload evidence / analyze
+ P->>A: Authorized job request + revision
+ A->>DB: Snapshot and outbox
+ A-->>P: 202 job ID
+ W->>DB: Claim job / check ACL epoch
+ W->>S: Prefiltered search (tenant + authorized IDs)
+ S-->>W: Candidate IDs
+ W->>DB: Reauthorize and fetch spans
+ W->>W: NLP + rules; verify citations
+ W->>DB: Persist draft suggestions if not stale
+ P->>A: Poll job / fetch suggestions
+ A-->>P: Status + provenance
+ BU->>P: Accept / edit / reject
+ P->>A: Review with If-Match
+ A->>DB: Recheck scope and revision; audit + outbox
+ A-->>P: Reviewed draft only
+ BU->>P: Submit through existing workflow

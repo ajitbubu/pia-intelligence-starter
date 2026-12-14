@@ -1,0 +1,29 @@
+flowchart TD
+ subgraph Customer["Customer private boundary"]
+ U["BU / Privacy reviewer"] --> P["Existing PIA UI and workflow"]
+ P --> A["FastAPI authorization / orchestration"]
+ A --> Q["Job queue: IDs only"]
+ Q --> I["Quarantine, scan, parse, OCR"]
+ I --> O[("Encrypted original evidence")]
+ I --> D["Local entity and fact extraction"]
+ H["Historical PIA / RoPA / CDD"] --> D
+ T["Versioned templates and control rules"] --> M
+ D --> S[("Solr ACL-filtered index")]
+ D --> G[("PostgreSQL facts, graph, grants")]
+ A --> M["ML-only question router"]
+ S --> R["Hybrid retrieval / rerank / ACL recheck"]
+ G --> R
+ R --> M
+ M --> N["NLI / extractive QA / option classifier"]
+ N --> V["Rules, citation checks, calibrated confidence"]
+ V --> B{"Sufficient verified facts and permitted synthesis?"}
+ B -->|"No / LLM disabled"| X["Typed answer or abstention"]
+ B -->|"Yes, optional"| F["Privacy firewall: allowlisted facts + DLP"]
+ F -->|"Denied"| X
+ F -->|"Allowed"| L["Isolated private LLM: no tools or egress"]
+ L --> W["Output validation and DLP"]
+ W --> X
+ X --> A
+ A --> P
+ P --> U
+ end

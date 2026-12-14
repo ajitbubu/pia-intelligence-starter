@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "lineage",
+    "split",
+    "synthetic",
+    "question_id",
+    "kind",
+    "evidence",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "lineage": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "tune",
+        "calibrate",
+        "test"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "question_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "BOOLEAN",
+        "SINGLE_CHOICE",
+        "MULTI_CHOICE",
+        "FREE_TEXT"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "label"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "label": {
+            "enum": [
+              "entailment",
+              "contradiction",
+              "neutral"
+            ]
+          },
+          "start": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": [
+        "status",
+        "answer"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "SUPPORTED",
+            "PARTIAL",
+            "CONFLICT",
+            "INSUFFICIENT"
+          ]
+        },
+        "answer": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}
